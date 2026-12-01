@@ -12,6 +12,12 @@ interface QuickCreateState {
   title: string;
 }
 
+/**
+ * Calendar view over the vault's items, in month, week, work-week and
+ * day modes: tasks are placed by due date, habits by check-in history
+ * and notes by creation date, days are shaded by an activity heat score,
+ * and a quick-create form adds notes, tasks or habits on a chosen date.
+ */
 export function CalendarApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, createItem } = useItems(vaultId, encryptionKey);
   const [currentDate, setCurrentDate] = useState(new Date());

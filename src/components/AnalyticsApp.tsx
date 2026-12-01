@@ -3,6 +3,11 @@ import { useItems, type DecryptedItem } from '@/lib/core';
 import { BarChart3, Zap, Shield, FileText, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+/**
+ * Knowledge Insights view: counts the active vault's notes and how many
+ * of them carry attachments, and renders summary cards (knowledge base
+ * size, media intensity, encryption layer, expert rank) from those counts.
+ */
 export function AnalyticsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items } = useItems(vaultId, encryptionKey);
 

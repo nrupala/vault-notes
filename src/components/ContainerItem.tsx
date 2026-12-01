@@ -18,6 +18,12 @@ interface ContainerItemProps {
   onDelete: (id: string) => Promise<void>;
 }
 
+/**
+ * Card wrapper shared by vault items: renders children with priority
+ * colour coding and a menu to edit title, content, priority and
+ * attachments, copy the content, share via the Web Share API, or delete,
+ * delegating persistence to the onUpdate and onDelete callbacks.
+ */
 export function ContainerItem({ item, children, onUpdate, onDelete }: ContainerItemProps) {
   const [showMenu, setShowMenu] = useState(false);
   const [isEditing, setIsEditing] = useState(false);

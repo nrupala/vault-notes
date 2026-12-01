@@ -20,6 +20,12 @@ const initialState: ThemeProviderState = {
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
+/**
+ * Provides the UI theme ('system', 'light', 'black', 'blue' or 'sepia')
+ * through context: the initial value comes from localStorage, changes
+ * persist under the storage key, and the matching theme class is applied
+ * to the document root element.
+ */
 export function ThemeProvider({
   children,
   defaultTheme = 'system',

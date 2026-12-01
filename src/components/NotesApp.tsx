@@ -12,6 +12,11 @@ interface NotePayload {
   content: string;
 }
 
+/**
+ * Notes view: creates and edits markdown notes with tags (with tag
+ * suggestions), file attachments, optional voice dictation and a
+ * rendered preview, persisting everything encrypted through useItems.
+ */
 export function NotesApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, allTags, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
   const [isCreating, setIsCreating] = useState(false);
