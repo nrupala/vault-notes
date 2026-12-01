@@ -14,7 +14,7 @@ For technical issues, please refer to the [SUPPORT.md](./SUPPORT.md) file.
 
 ### Data Import Formats
 
-Vault Notes supports importing data in JSON and CSV formats.
+Vault Notes supports importing data in JSON, CSV, plain text, and iCalendar (.ics) formats. JSON and CSV are detailed below; plain text imports one note per non-empty line, and .ics imports each event as a task.
 
 #### CSV Format
 The first row must be a header. Supported columns:
