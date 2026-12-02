@@ -11,6 +11,12 @@ interface HabitPayload {
   checkedInDays?: number[]; // Added for calendar history
 }
 
+/**
+ * Habits view: lists the vault's habit items with their streaks, and
+ * supports creating habits with a priority and file attachments,
+ * renaming them, checking in for the day (which updates the streak and
+ * check-in history), undoing a check-in, and deleting habits.
+ */
 export function HabitsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
 

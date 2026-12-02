@@ -10,6 +10,11 @@ import { AboutApp } from './components/AboutApp';
 import { AppShell } from './components/AppShell';
 import { ConfirmModal } from './components/ConfirmModal';
 
+/**
+ * Lock screen for vault access: lists existing vaults and drives the
+ * unlock, create, and password-confirmed delete flows via useVault,
+ * calling onUnlock after a successful create or unlock.
+ */
 function VaultManager({ onUnlock }: { onUnlock: () => void }) {
   const { vaults, loadVaults, createVault, unlockVault, deleteVault } = useVault();
   const [mode, setMode] = useState<'unlock' | 'create' | 'delete'>('unlock');

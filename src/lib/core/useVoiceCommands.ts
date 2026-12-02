@@ -8,6 +8,12 @@ export interface ParsedCommand {
   raw: string;
 }
 
+/**
+ * Voice command hook: starts browser speech recognition, parses the
+ * transcript into a task, expense, note or habit intent (or 'unknown'),
+ * and passes the parsed command to onCommand; exposes the listening
+ * state and the last transcript.
+ */
 export function useVoiceCommands(onCommand: (cmd: ParsedCommand) => void) {
   const [isListening, setIsListening] = useState(false);
   const [lastTranscript, setLastTranscript] = useState('');

@@ -17,6 +17,13 @@ export interface DecryptedItem<T = any> {
   payload: T; // The actual structured content depending on `type`
 }
 
+/**
+ * Central data hook for one unlocked vault: loads and decrypts its
+ * items, and exposes create, update and delete operations that encrypt
+ * payloads before persisting (updates keep a version history capped at
+ * five entries), plus import (JSON, text, ICS, CSV), export (JSON, CSV,
+ * TXT) and the vault's full tag set.
+ */
 export function useItems(activeVaultId: string | undefined, key: CryptoKey | null) {
   const [items, setItems] = useState<DecryptedItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);

@@ -1,6 +1,11 @@
 import { Shield, Github, Heart, Lock, Mic, ArrowLeftRight, History, Trash2, Calendar } from 'lucide-react';
 import { useVault, useSettings } from '@/lib/core';
 
+/**
+ * About screen for Vault Notes: presents the security model, voice entry,
+ * data portability and retention policy, and lets the user adjust the
+ * active vault's history limit, retention days and auto-archive setting.
+ */
 export function AboutApp() {
   const { activeVault } = useVault();
   const { settings, updateSettings } = useSettings(activeVault?.id);
